@@ -15,10 +15,11 @@ class Student(name: String, address: String) : Person(name, address) {
     }
 
     fun printGrades() {
-        for (i in courses.indices) {
-            println("${courses[i]}: ${grades[i]}")
+        for ((index, course) in courses.withIndex()) {
+            println("$index - $course: ${grades[index]}")
         }
     }
+
 
     fun getAverageGrade(): Double {
         if (grades.isEmpty()) return 0.0
